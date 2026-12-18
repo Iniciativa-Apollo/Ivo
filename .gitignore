@@ -1,0 +1,7 @@
+# Segredos e dados pesados: nunca no GitHub
+.env
+*.env
+!.env.example
+dados-receita/
+__pycache__/
+*.zip
