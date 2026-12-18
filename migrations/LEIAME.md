@@ -13,6 +13,6 @@ Rodar **nesta ordem**, uma de cada vez, parando se der erro:
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migrations/001_base_receita.sql
 ```
 
-Todas podem rodar mais de uma vez. A 002 supõe que `evento_empresa` já existe com `id`, `cnpj`, `tipo`, `data_evento` e `porque`.
+Todas podem rodar mais de uma vez. Num banco novo, a 001 cria `evento_empresa` (`id`, `cnpj`, `tipo`, `data_evento`, `porque`). Num banco que já tem essa tabela (o do Ícaro), a 001 não mexe nas colunas atuais, e a 002 supõe esses mesmos nomes.
 
 As alíquotas do simulador são **estimativas**: um contador deve conferir antes de valer para cliente.

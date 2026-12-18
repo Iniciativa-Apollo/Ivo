@@ -66,7 +66,16 @@ CREATE TABLE IF NOT EXISTS socio (
 CREATE INDEX IF NOT EXISTS idx_socio_cnpj_basico  ON socio (cnpj_basico);
 CREATE INDEX IF NOT EXISTS idx_socio_data_entrada ON socio (data_entrada);
 
--- 5) Fonte do lead em evento_empresa (a tabela já existe)
+-- 5) Eventos (oportunidades) e a fonte de cada um.
+-- Se o banco é novo (ex.: projeto Ivo no Neon), a tabela ainda não existe: cria com as colunas
+-- que a 002 espera. Se já existe (banco do Ícaro), não mexe nas colunas atuais, só acrescenta as de fonte.
+CREATE TABLE IF NOT EXISTS evento_empresa (
+    id           BIGSERIAL PRIMARY KEY,
+    cnpj         CHAR(14),
+    tipo         TEXT,          -- 'abertura' | 'filial' | 'socio_entrou'
+    data_evento  DATE,
+    porque       TEXT
+);
 ALTER TABLE evento_empresa ADD COLUMN IF NOT EXISTS fonte          TEXT;         -- ex.: 'Receita Federal'
 ALTER TABLE evento_empresa ADD COLUMN IF NOT EXISTS competencia    CHAR(7);
 ALTER TABLE evento_empresa ADD COLUMN IF NOT EXISTS campo          TEXT;         -- ex.: 'data_inicio_atividade'
